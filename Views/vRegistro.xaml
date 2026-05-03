@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jmedrandas3taller3.Views.vRegistro"
+             Title="vRegistro">
+
+    <!-- Estilo Implicito -->
+    <ContentPage.Resources>
+        <Style TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#2C3E50"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="Margin" Value="5,10,5,0"/>
+        </Style>
+    </ContentPage.Resources>
+
+
+    <ScrollView> 
+    <VerticalStackLayout 
+        Padding="20"
+        Spacing="15">
+        
+        <Image Source="contacto.png"
+                WidthRequest="100"
+                HeightRequest="100"
+                HorizontalOptions="Center"/>
+        
+        <Label Text="REGISTRO DE CONTACTOS" 
+                   FontSize="20" 
+                   FontAttributes="Bold"
+                   HorizontalOptions="Center"/>
+
+        <Label Text="Tipo de Identificación:"/>
+            <Picker x:Name="pkTipoIdentificacion" Title="Seleccione un tipo">
+                <Picker.Items>
+                    <x:String>Cédula (CI)</x:String>
+                    <x:String>RUC</x:String>
+                    <x:String>Pasaporte</x:String>
+                </Picker.Items>
+            </Picker>
+           
+            <Label Text="Número de Identificación:"/>
+            <Entry x:Name="txtNumeroIdentificacion" 
+                   Placeholder="Ingrese el número"
+                   TextChanged="OnTextChangedNumerico"/>
+
+            <Label Text="Nombres:"/>
+            <Entry x:Name="txtNombres"
+                   Placeholder="Ingrese nombres"
+                   TextChanged="OnTextChangedLetras"/>
+
+            <Label Text="Apellidos:"/>
+            <Entry x:Name="txtApellidos" 
+                   Placeholder="Ingrese apellidos"
+                   TextChanged="OnTextChangedLetras"/>
+
+            <Label Text="Fecha de Nacimiento:"/>
+            <DatePicker x:Name="dpFechaNacimiento"/>
+        
+            <Label Text="Correo Electrónico:"/>
+            <Entry x:Name="txtCorreo" 
+                   Placeholder="ejemplo@correo.com"
+                   Keyboard="Email"/>
+
+            <Label Text="Salario ($):"/>
+            <Entry x:Name="txtSalario" 
+                   Placeholder="0.00"
+                   Keyboard="Numeric"
+                    TextChanged="OnTextChangedSalario"/>
+        
+            <Button x:Name="btnGuardar" 
+                    Text="Guardar Contacto" 
+                    BackgroundColor="Green"
+                    TextColor="White"
+                    Clicked="btnGuardar_Clicked"/>
+
+            <Button x:Name="btnVerContactos" 
+                    Text="Ver Contactos Guardados" 
+                    BackgroundColor="Blue"
+                    TextColor="White"
+                    Clicked="btnVerContactos_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

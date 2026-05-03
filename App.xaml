@@ -1,0 +1,12 @@
+﻿<?xml version = "1.0" encoding = "UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:jmedrandas3taller3"
+             x:Class="jmedrandas3taller3.App">
+    <Application.Resources>
+       <Style x:Key="MyButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="Blue" />
+            <Setter Property="TextColor" Value="White" />
+        </Style>
+    </Application.Resources>
+</Application>

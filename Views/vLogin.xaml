@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jmedrandas3taller3.Views.vLogin"
+             Title="vLogin">
+    <ScrollView>    
+    
+        <VerticalStackLayout
+            VerticalOptions="Center"
+            Spacing="15"
+            Padding="25">
+        <Label 
+            Text="Semana 3 Taller 3"
+            FontSize="24"
+            TextColor="Blue"
+            HorizontalOptions="Center" />
+            <Label Text=" Usuario Jeison Pass :123"
+       FontSize="10" 
+       FontAttributes="Bold"
+       HorizontalOptions="Start"/>
+            <Image Source="ulogo.png"
+               WidthRequest="200"/>
+            <Grid RowSpacing="10"
+                  ColumnSpacing="10">
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Label Text="USUARIO"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Grid.Row="0"
+                       Grid.Column="0" />
+                <Entry 
+            x:Name="txtUsuario"
+            Placeholder="Ingresar Usuario"
+                        Grid.Row="0"
+                        Grid.Column="1"/>
+                <Label Text="CONTRASEÑA"
+                       HorizontalOptions="Start"
+                       VerticalOptions="Center"
+                       Grid.Row="1"
+                       Grid.Column="0" />
+                <Entry 
+            x:Name="txtPassword"
+            Placeholder="Ingresar Contraseña"
+            IsPassword="True"
+            Grid.Row="1"
+            Grid.Column="1"/>
+                <Button x:Name="btnIniciar"
+                 Text="Iniciar Sesión"
+                 Style="{StaticResource MyButtonStyle}"
+                        Grid.Row="2"
+                        Grid.Column="1"
+                 Clicked="btnIniciar_Clicked" />
+            </Grid>
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

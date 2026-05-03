@@ -1,0 +1,177 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="jmedrandas3taller3.Views.vDetalle"
+             Title="vDetalle">
+
+    <ContentPage.Resources>
+
+        <!-- ESTILOS EXPLÍCITOS          -->
+        
+        <Style x:Key="TitleStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="24"/>
+            <Setter Property="TextColor" Value="#2C3E50"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="HorizontalOptions" Value="Center"/>
+            <Setter Property="Margin" Value="0,10,0,20"/>
+        </Style>
+
+        <!-- Estilo para etiquetas de campos -->
+        <Style x:Key="FieldLabelStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="TextColor" Value="#2980B9"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <!-- Estilo para valores de campos -->
+        <Style x:Key="FieldValueStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="16"/>
+            <Setter Property="TextColor" Value="#2C3E50"/>
+            <Setter Property="Margin" Value="0,0,0,10"/>
+        </Style>
+
+        <!-- Estilo para el salario -->
+        <Style x:Key="SalarioStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="18"/>
+            <Setter Property="TextColor" Value="#27AE60"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <!-- Estilo para el aporte IESS -->
+        <Style x:Key="AporteStyle" TargetType="Label">
+            <Setter Property="FontSize" Value="20"/>
+            <Setter Property="TextColor" Value="#E74C3C"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+        </Style>
+
+        <!-- Estilo para botón exportar -->
+        <Style x:Key="ExportarButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#27AE60"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+
+        <!-- Estilo para botón volver -->
+        <Style x:Key="VolverButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#7F8C8D"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+
+        <!-- Estilo para botón ver TXT -->
+        <Style x:Key="VerTxtButtonStyle" TargetType="Button">
+            <Setter Property="BackgroundColor" Value="#3498DB"/>
+            <Setter Property="TextColor" Value="White"/>
+            <Setter Property="FontAttributes" Value="Bold"/>
+            <Setter Property="CornerRadius" Value="10"/>
+            <Setter Property="HeightRequest" Value="50"/>
+        </Style>
+
+        <!-- Estilo para el Frame -->
+        <Style x:Key="FrameStyle" TargetType="Frame">
+            <Setter Property="BorderColor" Value="#3498DB"/>
+            <Setter Property="CornerRadius" Value="15"/>
+            <Setter Property="Padding" Value="15"/>
+            <Setter Property="BackgroundColor" Value="#F8F9FA"/>
+        </Style>
+
+        <!-- Estilo para el BoxView -->
+        <Style x:Key="SeparatorStyle" TargetType="BoxView">
+            <Setter Property="HeightRequest" Value="1"/>
+            <Setter Property="Color" Value="#BDC3C7"/>
+            <Setter Property="Margin" Value="0,5,0,5"/>
+        </Style>
+
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="15">
+
+            <!-- Imagen -->
+            <Image Source="detalle.png" 
+                   WidthRequest="120" 
+                   HeightRequest="120"
+                   HorizontalOptions="Center"/>
+
+            <Label Text="DATOS DEL CONTACTO" 
+                   Style="{StaticResource TitleStyle}"/>
+
+            <Frame Style="{StaticResource FrameStyle}">
+
+                <VerticalStackLayout Spacing="12">
+
+                 
+                    <Label Text="Tipo Identificación:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblTipo" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+                    <Label Text="Número Identificación:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblNumero" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+                   
+                    <Label Text="Nombres:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblNombres" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+                    <Label Text="Apellidos:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblApellidos" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+             
+                    <Label Text="Fecha Nacimiento:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblFecha" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+                    <Label Text="Correo Electrónico:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblCorreo" 
+                           Style="{StaticResource FieldValueStyle}"/>
+
+                   
+                    <Label Text="Salario:" 
+                           Style="{StaticResource FieldLabelStyle}"/>
+                    <Label x:Name="lblSalario" 
+                           Style="{StaticResource SalarioStyle}"/>
+
+                    <BoxView Style="{StaticResource SeparatorStyle}"/>
+
+                   
+                    <Label Text="APORTE IESS (9.45%):" 
+                           FontAttributes="Bold"
+                           TextColor="#E74C3C"
+                           FontSize="16"/>
+                    <Label x:Name="lblAporte" 
+                           Style="{StaticResource AporteStyle}"/>
+
+                </VerticalStackLayout>
+            </Frame>
+
+            <!-- Botones con estilos EXPLÍCITOS -->
+            <Button x:Name="btnExportar" 
+                    Text="📄 EXPORTAR A TXT" 
+                    Style="{StaticResource ExportarButtonStyle}"
+                    Clicked="btnExportar_Clicked"/>
+
+            <Button x:Name="btnVolver" 
+                    Text="◀ VOLVER AL REGISTRO" 
+                    Style="{StaticResource VolverButtonStyle}"
+                    Clicked="btnVolver_Clicked"/>
+
+            <Button x:Name="btnVerTxt" 
+                    Text="📂 VER ÚLTIMO TXT" 
+                    Style="{StaticResource VerTxtButtonStyle}"
+                    Clicked="btnVerTxt_Clicked"/>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
